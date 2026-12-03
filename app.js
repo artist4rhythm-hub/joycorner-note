@@ -1,3 +1,4 @@
+/* v34 (2026-12-03): 관제탑 접속 통계 — 패드·컴퓨터는 왼쪽 메뉴 맨 아래, 휴대폰은 설정 › «관리자» 칸(관제탑 주인에게만), 떠 있는 단추 숨김(data-menu) */
 // 조이코너 노트 — 교사 전용 아이 돌봄 앱 (GitHub Pages + Firebase)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -152,7 +153,7 @@ function classChips() {
 function nav(active) { S.navActive = active; return ''; }
 function navHtml(active) {
   const t = (k, ic, label) => `<button class="tab ${active === k ? 'on' : ''}" data-act="go" data-to="${k}">${svg(ICON[ic])}<span>${label}</span></button>`;
-  return `<nav class="nav" aria-label="메뉴"><div class="brand"><img src="icons/icon-192.png" alt="조이코너" width="52" height="52"><small class="railv">${APP_VERSION}</small></div>${t('home', 'home', '홈')}${t('attend', 'att', '출석')}${t('friends', 'kids', '친구들')}${t('worship', 'music', '예배')}${t('room', 'room', '교사실')}<button class="tab deskonly ${active === 'help' ? 'on' : ''}" data-act="go" data-to="help">${svg('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7M12 16.9v.1"/>')}<span>도우미</span></button></nav>`;
+  return `<nav class="nav" aria-label="메뉴"><div class="brand"><img src="icons/icon-192.png" alt="조이코너" width="52" height="52"><small class="railv">${APP_VERSION}</small></div>${t('home', 'home', '홈')}${t('attend', 'att', '출석')}${t('friends', 'kids', '친구들')}${t('worship', 'music', '예배')}${t('room', 'room', '교사실')}<button class="tab deskonly ${active === 'help' ? 'on' : ''}" data-act="go" data-to="help">${svg('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7M12 16.9v.1"/>')}<span>도우미</span></button><button class="tab deskonly hc-navstat" type="button" data-hc-menu>${svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<span>접속 통계</span></button></nav>`;
 }
 const noClass = () => `<div class="center"><div class="big">아직 반이 없어요</div><div class="sub">${S.me.role === 'admin' ? '설정에서 시트 데이터를 가져오거나 교사를 등록해 주세요.' : '관리자에게 맡을 반을 정해 달라고 말해 주세요.'}</div>${S.me.role === 'admin' ? `<button class="cta" style="max-width:280px" data-act="go" data-to="settings">설정 열기</button>` : ''}</div>`;
 
@@ -325,6 +326,7 @@ function vSettings() {
   const admin = S.me.role === 'admin';
   return `<div class="scroll cols"><div class="hd"><button class="back" data-act="back">← 홈</button></div><div class="ttl">설정</div>
 <section class="card"><div class="lbl"><span>내 정보</span></div><div class="big" style="font-size:22px">${esc(S.me.name || S.user.displayName || '')}</div><div class="sub">${esc(S.user.email)} · ${S.me.owner ? '수퍼관리자' : S.me.director ? '디렉터' : admin ? '시스템 관리자' : '교사'}</div><button class="sec" data-act="logout">로그아웃</button></section>
+<section class="card hc-only"><div class="lbl"><span>관리자</span><span class="s2">관제탑</span></div><button class="sec" type="button" data-hc-menu>접속 통계</button></section>
 <section class="card"><div class="lbl"><span>자료 내려받기</span><span class="s2">PDF · 엑셀</span></div><div class="sub">아이 명단 · 출석부 · 교사 명단 · 업무 분담 · 순서표 · 일정 · 주일 인원 · 찬양을 종류별로 받아요.${S.me.role === 'admin' ? ' 연간 일정 엑셀 일괄 입력도 여기서 해요.' : ''}</div><button class="sec" data-act="go" data-to="export">자료 내려받기 열기</button></section>
 ${ntCard()}${gcalCard()}
 ${admin ? `
@@ -760,7 +762,7 @@ async function dutyDel() {
 }
 
 /* ---------- 교사실 (공지 · 캘린더 · 업무 분담 · 조직도 · 통계) ---------- */
-const APP_VERSION = 'v33';
+const APP_VERSION = 'v34';
 const APP_DATE = '2026-11-12';
 const CHANGELOG = [
   { v: 'v33', date: '11월 18일', items: ['안전 표시 — 알레르기 · 건강 · 귀가 · 행동 주의를 친구 카드에 적으면 출석부 · 친구들에 ! 표시 · 응급 대응 표시', '홈에 안전 주의 친구 카드 · 반별로 모아 보는 화면 (오늘 온 친구 표시)', '사용 현황 새 단장 (수퍼관리자) — 쓰는 선생님 · 오늘/이번 주 · 하루 평균 · 홈 화면 앱 · 최신 버전 · 오류 · 날마다 · 요일×시간 · 기기 · 운영체제 · 브라우저 · 선생님별 · 개선 힌트 · 접속 기록(들어온 · 나간 시각 · 머문 시간 · 본 화면 순서) · CSV', '눈으로 악보 넘기기 개선 — 켤 때 사용 안내 · 내 눈에 맞춰 2초 기준 잡기 · 길게 감기(추천) / 두 번 깜빡 고르기 · 감는 동안 막대 표시 · 두 번째부터 바로 켜짐'] },
